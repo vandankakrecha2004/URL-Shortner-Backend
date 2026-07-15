@@ -1,0 +1,21 @@
+services:
+
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+      - redis
+    env_file:
+      - .env
+
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
