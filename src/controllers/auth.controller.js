@@ -104,5 +104,5 @@ module.exports = {
     signup,
     login,
     refresh,
-    logout
+    logout,
 };

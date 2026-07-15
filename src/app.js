@@ -5,7 +5,9 @@ const compression = require("compression");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
 const urlRoutes = require("./routes/url.routes");
+const analyticsRoutes = require("./routes/analytics.routes");
 const urlController = require("./controllers/url.controller");
+const { redirectLimiter } = require("./middlewares/rateLimit.middleware");
 
 const app = express();
 
@@ -22,7 +24,7 @@ app.use(
 app.use("/auth", authRoutes);
 app.use("/health", healthRoutes);
 app.use("/urls", urlRoutes);
-
-app.get("/:code", urlController.redirect);
-
+app.use("/urls", analyticsRoutes);
+// app.get("/:code", urlController.redirect);
+app.get("/:code", redirectLimiter, urlController.redirect);
 module.exports = app;
