@@ -4,14 +4,14 @@ const cors = require("cors");
 const compression = require("compression");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
+const urlRoutes = require("./routes/url.routes");
+const urlController = require("./controllers/url.controller");
 
 const app = express();
 
 app.use(helmet());
 app.use(cors());
 app.use(compression());
-
-
 
 app.use(
     express.json({
@@ -21,5 +21,8 @@ app.use(
 
 app.use("/auth", authRoutes);
 app.use("/health", healthRoutes);
+app.use("/urls", urlRoutes);
+
+app.get("/:code", urlController.redirect);
 
 module.exports = app;
